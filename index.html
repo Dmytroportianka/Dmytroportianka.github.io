@@ -3,140 +3,491 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dmytro Portianka — senior software engineer (since 2014). Building quantitative finance platforms, MCP tooling, and developer products. Less formal page.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Dmytro Portianka — senior software engineer (since 2014). Own your intelligence. Building local AI toolkits, autonomous software factories, quantitative finance platforms, and MCP tooling.">
+  <meta name="theme-color" content="#08090d">
   <link rel="canonical" href="https://dmytro-portianka.xyz/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dmytro-portianka.xyz/">
   <meta property="og:title" content="Dmytro Portianka — Senior Software Engineer">
-  <meta property="og:description" content="Software engineer since 2014. Quantitative finance platforms, MCP tooling, developer products. Building things that matter.">
+  <meta property="og:description" content="Own your intelligence. Software engineer since 2014: local AI toolkits, autonomous agent factories, quantitative finance platforms, and MCP tooling.">
   <meta property="og:image" content="https://dmytro-portianka.xyz/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dmytro Portianka — Senior Software Engineer">
-  <meta name="twitter:description" content="Software engineer since 2014. Quantitative finance platforms, MCP tooling, developer products.">
+  <meta name="twitter:description" content="Own your intelligence. Local AI toolkits, autonomous agent factories, quantitative finance platforms, and MCP tooling.">
   <meta name="twitter:image" content="https://dmytro-portianka.xyz/og.png">
   <title>Dmytro Portianka — Senior Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+        "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+        "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="arcade-body">
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="/">Dmytro Portianka</a>
+      <div class="brand-hud">
+        <span class="skew-tag tag-gold"><span>P1</span></span>
+        <a class="wordmark" href="/">Dmytro Portianka</a>
+        <span class="hud-status"><span class="hud-dot" aria-hidden="true"></span>ONLINE // CONCORD, MA</span>
+      </div>
       <nav class="site-nav" aria-label="Main">
-        <a href="#now">Now</a>
-        <a href="#articles">Articles</a>
-        <a href="#made">Made</a>
-        <a href="#sport">Sport</a>
-        <a href="#travel">Travel</a>
+        <a class="nav-pill" href="#roster"><span>Roster</span></a>
+        <a class="nav-pill" href="#made"><span>Bonus Lab</span></a>
+        <a class="nav-pill" href="#articles"><span>Articles</span></a>
+        <a class="nav-pill" href="#sport"><span>Stats</span></a>
+        <a class="nav-pill" href="#world-tour"><span>World Tour</span></a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main>
     <section class="hero">
-      <h1>Hi there!</h1>
-      <p class="lede">My name is Dmytro, and this is the less formal description of who I am.</p>
-      <p>I'm a software engineer — happy to say it's both my profession and my favourite hobby. I feel happy every time I'm writing something cool. Doing it professionally since 2014; coding since high school, 2010.</p>
-      <p>Open to senior full-stack, platform/infra, and quantitative-engineering roles. If you're building something interesting, let's talk.</p>
-      <ul class="contact-list">
-        <li><a href="https://calendly.com/portyanka-d/15min">Book a call</a></li>
-        <li><a href="mailto:portianka.d@gmail.com">portianka.d@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/dmytro-portianka-46221299/">LinkedIn</a></li>
-        <li><a href="https://github.com/Dmytroportianka">GitHub</a></li>
-        <li><a href="https://t.me/dmytro_portianka">@dmytro_portianka</a></li>
-      </ul>
+      <div class="wrap">
+        <blockquote class="manifesto-banner">
+          <div class="manifesto-left">
+            <span class="skew-tag tag-gold"><span>MOTTO</span></span>
+            <p class="manifesto-quote">“Own your intelligence.”</p>
+          </div>
+          <span class="manifesto-sub">LOCAL-FIRST · DETERMINISTIC · YOUR HARDWARE · YOUR KEYS</span>
+        </blockquote>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="skew-tag tag-crimson"><span>STAGE 00</span></span>
+              <span class="stage-code">PLAYER 1 SELECT // CODING SINCE 2010</span>
+            </p>
+            <h1 class="hero-title">Dmytro Portianka</h1>
+            <p class="hero-role">Senior Software Engineer</p>
+            <p>Hi there! This is the less formal description of who I am. Software engineering is both my profession and my favourite hobby — I feel happy every time I'm building something cool. Doing it professionally since 2014; coding since high school, 2010.</p>
+            <p>Open to senior full-stack, platform/infra, AI-tooling, and quantitative-engineering roles. If you're building something ambitious, let's talk.</p>
+            <div class="hero-actions">
+              <a class="btn-arcade btn-gold" href="https://calendly.com/portyanka-d/15min"><span>Book a call →</span></a>
+              <a class="btn-arcade" href="mailto:portianka.d@gmail.com"><span>Email</span></a>
+              <a class="btn-arcade" href="https://github.com/Dmytroportianka"><span>GitHub</span></a>
+              <a class="btn-arcade" href="https://www.linkedin.com/in/dmytro-portianka-46221299/"><span>LinkedIn</span></a>
+              <a class="btn-arcade" href="https://t.me/dmytro_portianka"><span>Telegram</span></a>
+            </div>
+          </div>
+
+          <aside class="fighter-plate" aria-label="Engineering Profile">
+            <div class="plate-header">
+              <span class="plate-title">Engineering Profile // Core Stack</span>
+              <span class="plate-id">ID: DP-2014</span>
+            </div>
+            <div class="skill-meters">
+              <div class="meter-row">
+                <div class="meter-label"><span>TypeScript / React / Node / Bun</span><span class="meter-val">MAX</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 96%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Local AI / MCP / Agent Systems</span><span class="meter-val">94</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 94%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Backend / Postgres / Redis / APIs</span><span class="meter-val">92</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 92%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Systems / Docker / CI / NixOS</span><span class="meter-val">90</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 90%;"></div></div>
+              </div>
+            </div>
+            <div class="vitals-grid">
+              <div class="vital-box"><span class="vital-k">Experience</span><span class="vital-v">12+ YRS PRO</span></div>
+              <div class="vital-box"><span class="vital-k">Target Roles</span><span class="vital-v">SENIOR / STAFF</span></div>
+              <div class="vital-box"><span class="vital-k">Focus</span><span class="vital-v">FULL-STACK · AI · QUANT</span></div>
+              <div class="vital-box"><span class="vital-k">Location</span><span class="vital-v">CONCORD, MA / REMOTE</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="now">
-      <h2>What I'm building now</h2>
-      <p>Products I ship in production today. Stack leans TypeScript, React, Bun, Postgres/Redis, Cloudflare Workers, Docker.</p>
+    <section class="section" id="roster">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">CHARACTER SELECT // 6 ACTIVE STAGES</p>
+            <h2 class="section-title">Select Your Project</h2>
+            <p class="section-sub">Open-source local AI toolkits, autonomous software factories, local-first apps, MCP tooling, and quantitative research platforms.</p>
+          </div>
+        </div>
 
-      <article class="entry">
-        <h3><a href="https://quantourapi.com/">Quantour</a> <span class="note">— quantitative signal platform</span></h3>
-        <p>B2D API + open-source dashboard. High-performance financial scoring, FCF inflection data, macro narrative supply chains, AST strategy screener. REST subscriptions, white-label SaaS, custom quant modules. <span class="note">TS · Bun · Postgres · Redis · Docker</span></p>
-      </article>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true"><span>All (6)</span></button>
+          <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false"><span>AI &amp; Agents (4)</span></button>
+          <button class="filter-btn" type="button" data-filter="quant" aria-pressed="false"><span>Finance &amp; Quant (2)</span></button>
+        </div>
 
-      <article class="entry">
-        <h3><a href="https://dmytroportianka.github.io/lunatic/">Lunatic</a> <span class="note">— stock-investigation tools for agent VMs</span></h3>
-        <p>Standalone MCP server + static review pages that compute indicators, signals, and strategy evaluations from your own market-data subscription. Deterministic, provenance-stamped, no hosted data or AI. Published on GitHub Pages. <span class="note">TS · Bun · MCP · SVG charts</span></p>
-      </article>
+        <div class="roster-grid">
+          <article class="roster-card roster-card--featured" data-category="ai">
+            <div>
+              <div class="card-top">
+                <span class="slot-num">STAGE 01</span>
+                <span class="card-badge badge-gold">FEATURED · NEW · OPEN SOURCE</span>
+              </div>
+              <h3 class="card-title">local-ai-toolkit</h3>
+              <p class="card-desc">Own your intelligence: offline, loopback-only terminal AI toolkit (<code>ai</code>, <code>aicmd</code>, <code>aitag</code>, <code>aisearch</code>, <code>ailearn</code>, <code>ainote</code>, <code>opencode-local</code>) backed by local <code>llama.cpp</code> models with an agent-first hardware tuning wizard.</p>
+            </div>
+            <div class="card-meta">
+              <div class="stack-list">
+                <span class="stack-chip">Python 3</span>
+                <span class="stack-chip">llama.cpp</span>
+                <span class="stack-chip">SQLite</span>
+                <span class="stack-chip">Offline</span>
+              </div>
+              <div class="card-links">
+                <a href="https://dmytroportianka.github.io/local-ai-toolkit/">Live Page →</a>
+                <a href="https://github.com/Dmytroportianka/local-ai-toolkit">GitHub →</a>
+              </div>
+            </div>
+          </article>
 
-      <article class="entry">
-        <h3>Ostania Parta <span class="note">— <a href="https://ostania-parta.org">ostania-parta.org</a></span></h3>
-        <p>Product under the Double Trouble umbrella. <span class="note">React Router · TS · Postgres</span></p>
-      </article>
+          <article class="roster-card" data-category="ai">
+            <div>
+              <div class="card-top">
+                <span class="slot-num">STAGE 02</span>
+                <span class="card-badge badge-crimson">LIVE DEMO</span>
+              </div>
+              <h3 class="card-title">Enjoy the Silence</h3>
+              <p class="card-desc">A self-commissioning autonomous software factory on a disposable VPS, spare box, or container — NixOS base, local Gitea, governed agent crew, isolated worktrees, and independent plan → red-team → build → QC gates.</p>
+            </div>
+            <div class="card-meta">
+              <div class="stack-list">
+                <span class="stack-chip">NixOS</span>
+                <span class="stack-chip">TypeScript</span>
+                <span class="stack-chip">Gitea</span>
+                <span class="stack-chip">Agents</span>
+              </div>
+              <div class="card-links">
+                <a href="https://dmytroportianka.github.io/enjoy-the-silence/">Live Demo →</a>
+                <a href="https://github.com/Dmytroportianka/enjoy-the-silence">GitHub →</a>
+              </div>
+            </div>
+          </article>
 
-      <article class="entry">
-        <h3><a href="https://github.com/admin-quantourapi/trevor">Trevor</a> <span class="note">— open-source Telegram ↔ CLI-agent bridge</span></h3>
-        <p>Thin Bun/TS bridge: raw long-poll Telegram client, per-agent cwd jails, plan-first approval flow, session auto-continue. Published to its own public repo + GitHub Pages site. <span class="note">Bun · TS · zod</span></p>
-      </article>
+          <article class="roster-card" data-category="ai">
+            <div>
+              <div class="card-top">
+                <span class="slot-num">STAGE 03</span>
+                <span class="card-badge">LOCAL-FIRST</span>
+              </div>
+              <h3 class="card-title">Kitty — Vet Bill Case</h3>
+              <p class="card-desc">Single-user, local-first web app in IndexedDB (zero accounts, zero cloud). Reconciles clinic invoices, card receipts, and EOBs with deterministic math and an optional BYOK Muse Ember review.</p>
+            </div>
+            <div class="card-meta">
+              <div class="stack-list">
+                <span class="stack-chip">TypeScript</span>
+                <span class="stack-chip">Bun</span>
+                <span class="stack-chip">IndexedDB</span>
+                <span class="stack-chip">BYOK AI</span>
+              </div>
+              <div class="card-links">
+                <a href="https://dmytroportianka.github.io/kitty/">Live App →</a>
+                <a href="https://github.com/Dmytroportianka/kitty">GitHub →</a>
+              </div>
+            </div>
+          </article>
 
-      <article class="entry">
-        <h3>Pan Kotskiy (Kotskiy) <span class="note">— family-safe Telegram client for kids</span></h3>
-        <p>Parent-approved contacts, guardrails on who/where (never what). Fork of Telegram-Android (GPL) with a JVM-testable Kotlin engine, parent surface via bot only. <span class="note">Kotlin · Fastify · grammY · better-sqlite3</span></p>
-      </article>
-    </section>
+          <article class="roster-card" data-category="ai">
+            <div>
+              <div class="card-top">
+                <span class="slot-num">STAGE 04</span>
+                <span class="card-badge">DESKTOP</span>
+              </div>
+              <h3 class="card-title">Parnassus</h3>
+              <p class="card-desc">Cross-platform Electron desktop client for Muse built around an explicit Airlock staging area — owns zero user data, shallow-scans folders with transparent skip reasons, and requires diff review before writing back.</p>
+            </div>
+            <div class="card-meta">
+              <div class="stack-list">
+                <span class="stack-chip">Electron</span>
+                <span class="stack-chip">TypeScript</span>
+                <span class="stack-chip">Diff Sync</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/Dmytroportianka/Parnassus">GitHub →</a>
+              </div>
+            </div>
+          </article>
 
-    <section class="section" id="articles">
-      <h2>My articles</h2>
-      <ul class="article-list">
-        <li><a href="https://github.com/dimaPortyanka/blog">My setup</a> <span class="note">— from the old blog, source on GitHub</span></li>
-        <li><a href="https://github.com/dimaPortyanka/blog">Evolve legacy, step 1: setup linter</a></li>
-        <li><a href="https://github.com/dimaPortyanka/blog">Evolve legacy, step 2: testing strategy</a></li>
-      </ul>
+          <article class="roster-card" data-category="quant">
+            <div>
+              <div class="card-top">
+                <span class="slot-num">STAGE 05</span>
+                <span class="card-badge">MCP SERVER</span>
+              </div>
+              <h3 class="card-title">Lunatic</h3>
+              <p class="card-desc">Deterministic stock-investigation tools for your own persistent agent VM — MCP server + static versioned SVG chart pages computed strictly from your own market-data key. Provenance-stamped facts, zero hosted AI.</p>
+            </div>
+            <div class="card-meta">
+              <div class="stack-list">
+                <span class="stack-chip">TypeScript</span>
+                <span class="stack-chip">Bun</span>
+                <span class="stack-chip">MCP</span>
+                <span class="stack-chip">SVG Charts</span>
+              </div>
+              <div class="card-links">
+                <a href="https://dmytroportianka.github.io/lunatic/">Live Page →</a>
+                <a href="https://github.com/Dmytroportianka/lunatic">GitHub →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="roster-card" data-category="quant">
+            <div>
+              <div class="card-top">
+                <span class="slot-num">STAGE 06</span>
+                <span class="card-badge badge-gold">PLATFORM</span>
+              </div>
+              <h3 class="card-title">Quantour</h3>
+              <p class="card-desc">Quantitative signal platform (B2D API + open-source dashboard): high-performance financial scoring, FCF inflection data, macro narrative supply chains, and AST strategy screener.</p>
+            </div>
+            <div class="card-meta">
+              <div class="stack-list">
+                <span class="stack-chip">TS</span>
+                <span class="stack-chip">Bun</span>
+                <span class="stack-chip">Postgres</span>
+                <span class="stack-chip">Redis</span>
+                <span class="stack-chip">Docker</span>
+              </div>
+              <div class="card-links">
+                <a href="https://quantourapi.com/">quantourapi.com →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="made">
-      <h2>Some stuff that was amazingly fun to make</h2>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">BONUS STAGES // ARCHIVE</p>
+            <h2 class="section-title">Stuff That Was Amazingly Fun to Make</h2>
+          </div>
+        </div>
 
-      <article class="entry">
-        <h3>301 physics simulations</h3>
-        <p>Three hundred and one simulations of physics experiments — say hi to my school teacher. This is why I started programming: I liked physics, I was a fan of astronomy, and modelling how cosmic objects move in space kept me excited. <span class="note">JS · canvas</span></p>
-      </article>
+        <div class="bonus-grid">
+          <article class="bonus-card">
+            <h3>301 physics simulations</h3>
+            <p>Three hundred and one simulations of physics experiments — say hi to my school teacher. This is why I started programming: I liked physics, I was a fan of astronomy, and modelling how cosmic objects move in space kept me excited.</p>
+            <p class="bonus-links">JS · canvas</p>
+          </article>
 
-      <article class="entry">
-        <h3>Percolation &amp; Game of Life</h3>
-        <p>Simulations and percolation experiments that helped me understand data structures and showed me a reason to learn algorithms. Same group: leetcode and bigfrontend.dev tasks, solved for the fun of learning something new. <span class="note">JS/TS · algorithms</span></p>
-        <p class="entry-links"><a href="https://github.com/dimaPortyanka/percolation">percolation →</a> · <a href="https://github.com/dimaPortyanka/game-of-life">game-of-life →</a></p>
-      </article>
+          <article class="bonus-card">
+            <h3>Percolation &amp; Game of Life</h3>
+            <p>Simulations and percolation experiments that helped me understand data structures and showed me a reason to learn algorithms. Same group: leetcode and bigfrontend.dev tasks, solved for the fun of learning something new.</p>
+            <p class="bonus-links"><a href="https://github.com/dimaPortyanka/percolation">percolation →</a> · <a href="https://github.com/dimaPortyanka/game-of-life">game-of-life →</a></p>
+          </article>
 
-      <article class="entry">
-        <h3>Font Awesome icon loader</h3>
-        <p>A side task at a startup: a small tool to find and load PNGs of Font Awesome icons for our designer's mockups. Built in one evening; it got kind of popular. I didn't create Font Awesome — but that evening made me proud and confident for many projects after. <span class="note">JS</span></p>
-      </article>
+          <article class="bonus-card">
+            <h3>Font Awesome icon loader</h3>
+            <p>A side task at a startup: a small tool to find and load PNGs of Font Awesome icons for our designer's mockups. Built in one evening; it got kind of popular and gave me confidence for many projects after.</p>
+            <p class="bonus-links">JS</p>
+          </article>
 
-      <article class="entry">
-        <h3>Snake, twice</h3>
-        <p>Standard JS with canvas — one of the first projects where I asked a designer to help. Not popular, just very satisfying. Then a second version purely to learn new tooling: TypeScript, RxJS, WebGL, Parcel. <span class="note">JS · TS · RxJS · WebGL · Parcel</span></p>
-        <p class="entry-links"><a href="https://github.com/dimaPortyanka/snake">snake →</a></p>
-      </article>
+          <article class="bonus-card">
+            <h3>Snake, twice</h3>
+            <p>Standard JS with canvas — one of the first projects where I asked a designer to help. Then a second version purely to learn new tooling: TypeScript, RxJS, WebGL, Parcel.</p>
+            <p class="bonus-links"><a href="https://github.com/dimaPortyanka/snake">snake →</a> · JS · TS · RxJS · WebGL</p>
+          </article>
 
-      <article class="entry">
-        <h3>React component generator for VS Code</h3>
-        <p>A VS Code plugin that generates React component files from a template in one click, to make creating new components faster. VS Code was my main editor at the time, so I fixed my own annoyance. <span class="note">TS · VS Code API</span></p>
-      </article>
+          <article class="bonus-card">
+            <h3>React component generator for VS Code</h3>
+            <p>A VS Code plugin that generates React component files from a template in one click, to make creating new components faster. VS Code was my main editor at the time, so I fixed my own annoyance.</p>
+            <p class="bonus-links">TS · VS Code API</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="sport">
-      <h2>I love any activity that can take my breath</h2>
-      <h3>Sport</h3>
-      <p>I've been doing different kinds of sport since age 3 — started with wrestling, then different martial arts until age 20. Won a couple of local championships, and got the best lesson there is: how not to give up and overcome any challenge. These days: bench press 150, deadlift 200.</p>
-    </section>
+    <section class="section" id="articles">
+      <div class="wrap split-grid">
+        <div class="memory-panel">
+          <h2>Memory Card // Articles</h2>
+          <ul class="article-slots">
+            <li>
+              <a href="https://github.com/dimaPortyanka/blog"><span class="slot-id">SLOT 01</span> My setup</a>
+              <span class="stage-code">Archived on GitHub</span>
+            </li>
+            <li>
+              <a href="https://github.com/dimaPortyanka/blog"><span class="slot-id">SLOT 02</span> Evolve legacy, step 1: setup linter</a>
+              <span class="stage-code">Engineering</span>
+            </li>
+            <li>
+              <a href="https://github.com/dimaPortyanka/blog"><span class="slot-id">SLOT 03</span> Evolve legacy, step 2: testing strategy</a>
+              <span class="stage-code">Engineering</span>
+            </li>
+          </ul>
+        </div>
 
-    <section class="section" id="travel">
-      <h3>Travel</h3>
-      <p>I lived in Ukraine, Switzerland, and the USA, and visited Poland, Czechia, Austria, Germany, France, Liechtenstein, Spain, Israel, the United Kingdom, Canada, Bali, and Sri Lanka.</p>
+        <div class="memory-panel" id="sport">
+          <h2>Combat Record // Sport</h2>
+          <p>I love any activity that can take my breath. I've been doing different kinds of sport since age 3 — started with wrestling, then different martial arts until age 20. Won a couple of local championships, and got the best lesson there is: how not to give up and overcome any challenge.</p>
+          <div class="sport-stats">
+            <div class="sport-stat">
+              <span class="sport-num">150 KG</span>
+              <span class="sport-label">Bench Press</span>
+            </div>
+            <div class="sport-stat">
+              <span class="sport-num">200 KG</span>
+              <span class="sport-label">Deadlift</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© 2026 Dmytro Portianka · Concord, Massachusetts</p>
-      <p><a href="https://portianka.com/">Portianka LLC</a> · <a href="https://doubletrouble.ai/">Double Trouble</a> · <a href="https://github.com/Dmytroportianka">GitHub</a></p>
+  <footer class="site-footer" id="world-tour">
+    <div class="wrap-wide">
+      <div class="world-tour-intro">
+        <p class="section-kicker">WORLD TOUR // STAGE SELECT // 3D WEBGPU-TSL GLOBE + FIELD PRINTS</p>
+        <h2 class="section-title">Travel &amp; Field Prints</h2>
+        <p>I lived in Ukraine, Switzerland, and the USA, and visited Poland, Czechia, Austria, Germany, France, Liechtenstein, Spain, Israel, the United Kingdom, Canada, Bali, and Sri Lanka. Hover a photo to spin the globe to its location, or drag the Earth and click any pin.</p>
+      </div>
+
+      <div class="world-tour-board">
+        <div class="kodak-rail kodak-rail--left">
+          <button class="kodak-card" type="button" data-loc="canada" data-lat="51.32" data-lon="-116.18" data-src="photos/canada.jpg" data-alt="Turquoise glacial lake and snow-dusted peaks in the Canadian Rockies" data-caption="Canadian Rockies" data-place="Canada">
+            <span class="kodak-pin" aria-hidden="true"></span>
+            <div class="kodak-frame"><img src="photos/canada.jpg" alt="Turquoise glacial lake and snow-dusted peaks in the Canadian Rockies" loading="lazy"></div>
+            <div class="kodak-chin">
+              <span class="kodak-caption">Canadian Rockies</span>
+              <span class="kodak-place">Canada</span>
+            </div>
+          </button>
+
+          <button class="kodak-card" type="button" data-loc="switzerland" data-lat="46.80" data-lon="8.23" data-src="photos/switzerland.jpg" data-alt="Wide green alpine meadow overlooking snow-capped Swiss Alps" data-caption="Swiss Alps Ridge" data-place="Switzerland">
+            <span class="kodak-pin" aria-hidden="true"></span>
+            <div class="kodak-frame"><img src="photos/switzerland.jpg" alt="Wide green alpine meadow overlooking snow-capped Swiss Alps" loading="lazy"></div>
+            <div class="kodak-chin">
+              <span class="kodak-caption">Swiss Alps Ridge</span>
+              <span class="kodak-place">Switzerland</span>
+            </div>
+          </button>
+
+          <button class="kodak-card" type="button" data-loc="switzerland2" data-lat="47.03" data-lon="8.98" data-src="photos/switzerland2.jpg" data-alt="Emerald alpine lake below forested cliffs and low clouds in Switzerland" data-caption="Alpine Emerald Lake" data-place="Switzerland">
+            <span class="kodak-pin" aria-hidden="true"></span>
+            <div class="kodak-frame"><img src="photos/switzerland2.jpg" alt="Emerald alpine lake below forested cliffs and low clouds in Switzerland" loading="lazy"></div>
+            <div class="kodak-chin">
+              <span class="kodak-caption">Alpine Emerald Lake</span>
+              <span class="kodak-place">Switzerland</span>
+            </div>
+          </button>
+
+          <button class="kodak-card" type="button" data-loc="kyiv" data-lat="50.45" data-lon="30.52" data-src="photos/kyiv.jpg" data-alt="Golden sunset over Independence Square in Kyiv, Ukraine" data-caption="Kyiv, Maidan Sunset" data-place="Ukraine">
+            <span class="kodak-pin" aria-hidden="true"></span>
+            <div class="kodak-frame"><img src="photos/kyiv.jpg" alt="Golden sunset over Independence Square in Kyiv, Ukraine" loading="lazy"></div>
+            <div class="kodak-chin">
+              <span class="kodak-caption">Kyiv, Maidan Sunset</span>
+              <span class="kodak-place">Ukraine</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="earth-stage-wrap">
+          <div class="earth-stage" id="earth-stage" aria-label="Interactive 3D Earth Globe with travel pins">
+            <div class="earth-loading" id="earth-loading">
+              <div>
+                <div class="radar-ring" aria-hidden="true"></div>
+                <span>ORBITAL GLOBE STANDBY // SCROLL TO ENGAGE</span>
+              </div>
+            </div>
+          </div>
+          <div class="earth-hud">
+            <span class="earth-telemetry" id="earth-telemetry">ORBITAL RADAR // LAZY-LOADED ON SCROLL</span>
+            <span class="earth-credit">Textures: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0)</span>
+          </div>
+        </div>
+
+        <div class="kodak-rail kodak-rail--right">
+          <button class="kodak-card" type="button" data-loc="italy" data-lat="44.30" data-lon="9.21" data-src="photos/italy.jpg" data-alt="Palm fronds overlooking the deep blue Ligurian sea and coastal hills in Italy" data-caption="Ligurian Coast" data-place="Italy">
+            <span class="kodak-pin" aria-hidden="true"></span>
+            <div class="kodak-frame"><img src="photos/italy.jpg" alt="Palm fronds overlooking the deep blue Ligurian sea and coastal hills in Italy" loading="lazy"></div>
+            <div class="kodak-chin">
+              <span class="kodak-caption">Ligurian Coast</span>
+              <span class="kodak-place">Italy</span>
+            </div>
+          </button>
+
+          <button class="kodak-card" type="button" data-loc="israel" data-lat="31.77" data-lon="35.21" data-src="photos/israel.jpg" data-alt="Limestone walls and palm trees of Jerusalem Old City" data-caption="Jerusalem Old City" data-place="Israel">
+            <span class="kodak-pin" aria-hidden="true"></span>
+            <div class="kodak-frame"><img src="photos/israel.jpg" alt="Limestone walls and palm trees of Jerusalem Old City" loading="lazy"></div>
+            <div class="kodak-chin">
+              <span class="kodak-caption">Jerusalem Old City</span>
+              <span class="kodak-place">Israel</span>
+            </div>
+          </button>
+
+          <button class="kodak-card" type="button" data-loc="sri-lanka" data-lat="6.87" data-lon="81.05" data-src="photos/sri-lanka.jpg" data-alt="Misty green tea plantations and valley village in Sri Lanka" data-caption="Sri Lanka Highlands" data-place="Sri Lanka">
+            <span class="kodak-pin" aria-hidden="true"></span>
+            <div class="kodak-frame"><img src="photos/sri-lanka.jpg" alt="Misty green tea plantations and valley village in Sri Lanka" loading="lazy"></div>
+            <div class="kodak-chin">
+              <span class="kodak-caption">Sri Lanka Highlands</span>
+              <span class="kodak-place">Sri Lanka</span>
+            </div>
+          </button>
+
+          <button class="kodak-card" type="button" data-loc="bali" data-lat="-8.41" data-lon="115.19" data-src="photos/bali.jpg" data-alt="White heron standing beside a tropical rainy lagoon in Bali" data-caption="Bali Rainy Lagoon" data-place="Indonesia">
+            <span class="kodak-pin" aria-hidden="true"></span>
+            <div class="kodak-frame kodak-frame--heron"><img src="photos/bali.jpg" alt="White heron standing beside a tropical rainy lagoon in Bali" loading="lazy"></div>
+            <div class="kodak-chin">
+              <span class="kodak-caption">Bali Rainy Lagoon</span>
+              <span class="kodak-place">Indonesia</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Dmytro Portianka · Concord, Massachusetts</p>
+        <p><a href="https://github.com/Dmytroportianka">GitHub</a> · <a href="https://www.linkedin.com/in/dmytro-portianka-46221299/">LinkedIn</a> · <a href="mailto:portianka.d@gmail.com">Email</a></p>
+      </div>
     </div>
   </footer>
+
+  <!-- Instant Print Lightbox Modal -->
+  <div class="lightbox" id="kodak-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-caption" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-polaroid">
+        <div class="lightbox-img-wrap">
+          <img id="lb-img" src="" alt="">
+        </div>
+        <div class="lightbox-chin">
+          <div>
+            <div class="lightbox-caption" id="lb-caption"></div>
+            <div class="lightbox-sub" id="lb-sub"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lightbox-controls">
+        <div class="lightbox-nav">
+          <button class="btn-arcade" id="lb-prev" type="button"><span>← Prev</span></button>
+          <button class="btn-arcade" id="lb-next" type="button"><span>Next →</span></button>
+        </div>
+        <button class="btn-arcade btn-gold" id="lb-close" type="button"><span>Close [ESC]</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
