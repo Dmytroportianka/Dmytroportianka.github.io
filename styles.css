@@ -406,48 +406,31 @@ a:hover { color: var(--gold); }
   color: var(--muted);
 }
 
-/* Tekken 3 Segmented Health/Skill Bars */
-.skill-meters {
+/* Core Stack Groups */
+.stack-groups {
   display: grid;
   gap: 0.85rem;
 }
-.meter-row { display: grid; gap: 0.3rem; }
-.meter-label {
-  display: flex;
-  justify-content: space-between;
+.stack-group {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--border);
+}
+.stack-group-label {
   font-family: var(--display);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--cyan);
 }
-.meter-val {
-  font-family: var(--mono);
-  color: var(--gold);
+.fighter-plate .stack-chip {
   font-size: 0.75rem;
-}
-.meter-track {
-  height: 12px;
-  background: #07090e;
-  border: 1px solid #303c58;
-  transform: skewX(-16deg);
-  padding: 2px;
-  overflow: hidden;
-  position: relative;
-}
-.meter-fill {
-  height: 100%;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 10px,
-      rgba(8, 9, 13, 0.75) 10px,
-      rgba(8, 9, 13, 0.75) 12px
-    ),
-    linear-gradient(90deg, var(--crimson) 0%, var(--gold-deep) 45%, var(--gold) 100%);
-  box-shadow: 0 0 10px rgba(255, 212, 59, 0.35);
+  padding: 0.2rem 0.55rem;
+  color: var(--ink);
+  border-color: #303c58;
+  background: rgba(8, 9, 13, 0.72);
 }
 
 .vitals-grid {
