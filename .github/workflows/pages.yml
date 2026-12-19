@@ -1,4 +1,4 @@
-# Installed into marshmallow-eater/marshmallow-eater.github.io as .github/workflows/pages.yml by scripts/publish.sh.
+# Installed into Dmytroportianka/Dmytroportianka.github.io as .github/workflows/pages.yml by scripts/publish.sh.
 # Builds nothing — the site is plain HTML/CSS — and deploys the repo root to GitHub Pages.
 name: Deploy personal site to Pages
 
@@ -30,3 +30,24 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow (Bing / Microsoft)
+        continue-on-error: true
+        run: |
+          HOST="dmytro-portianka.xyz"
+          KEY_FILE=$(find . -maxdepth 1 -type f -regextype posix-extended -regex './[0-9a-f]{32}\.txt' | head -n 1)
+          if [ -z "$KEY_FILE" ]; then
+            echo "No IndexNow key file found — skipping"
+            exit 0
+          fi
+          KEY=$(tr -d '[:space:]' < "$KEY_FILE")
+          LIVE_KEY=$(curl -fsS --max-time 10 "https://${HOST}/${KEY}.txt" 2>/dev/null | tr -d '[:space:]' || true)
+          if [ "$LIVE_KEY" != "$KEY" ]; then
+            echo "https://${HOST}/${KEY}.txt not serving expected key yet — skipping IndexNow ping"
+            exit 0
+          fi
+          CODE=$(curl -sS -o /tmp/indexnow.out -w '%{http_code}' -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"${HOST}\",\"key\":\"${KEY}\",\"keyLocation\":\"https://${HOST}/${KEY}.txt\",\"urlList\":[\"https://${HOST}/\"]}")
+          echo "IndexNow HTTP $CODE"
+          cat /tmp/indexnow.out || true
+          [ "$CODE" = "200" ] || [ "$CODE" = "202" ]
