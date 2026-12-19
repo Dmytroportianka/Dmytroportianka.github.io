@@ -22,6 +22,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const params = new URLSearchParams(location.search);
+        const q = params.get('theme');
+        const saved = localStorage.getItem('dp-theme');
+        const pref = (q === 'light' || q === 'dark' || q === 'auto')
+          ? q
+          : (saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : 'auto');
+        const resolved = pref === 'auto'
+          ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          : pref;
+        document.documentElement.dataset.themePref = pref;
+        document.documentElement.dataset.theme = resolved;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', resolved === 'light' ? '#f4f6fb' : '#08090d');
+      } catch {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
     {
@@ -97,12 +116,26 @@
         <a class="nav-pill" href="#articles"><span>Articles</span></a>
         <a class="nav-pill" href="#sport"><span>Stats</span></a>
         <a class="nav-pill" href="#world-tour"><span>World Tour</span></a>
+        <button class="nav-pill theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Theme: Auto (system)">
+          <span id="theme-toggle-label">◐ Auto</span>
+        </button>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero">
+      <div class="hero-sky" id="hero-sky" aria-hidden="true">
+        <div class="hero-stars"></div>
+        <div class="hero-sky-wash"></div>
+        <div class="hero-horizon-glow"></div>
+        <div class="hero-celestial">
+          <div class="hero-sun-halo"></div>
+          <div class="hero-sun-rays"></div>
+          <div class="hero-sun-disc"></div>
+        </div>
+        <div class="hero-horizon-line"></div>
+      </div>
       <div class="wrap">
         <blockquote class="manifesto-banner">
           <div class="manifesto-left">

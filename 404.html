@@ -9,6 +9,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const params = new URLSearchParams(location.search);
+        const q = params.get('theme');
+        const saved = localStorage.getItem('dp-theme');
+        const pref = (q === 'light' || q === 'dark' || q === 'auto')
+          ? q
+          : (saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : 'auto');
+        const resolved = pref === 'auto'
+          ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          : pref;
+        document.documentElement.dataset.themePref = pref;
+        document.documentElement.dataset.theme = resolved;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', resolved === 'light' ? '#f4f6fb' : '#08090d');
+      } catch {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="arcade-body">

@@ -1,6 +1,7 @@
 /* Dmytro Portianka — Tekken 3 PS1 Arcade Aesthetic + Lazy 3D Earth & Kodak Instant Footer */
 
 :root {
+  color-scheme: dark;
   --bg: #08090d;
   --bg-panel: #10141f;
   --bg-plate: #161c2b;
@@ -255,13 +256,23 @@ a:hover { color: var(--gold); }
   color: var(--gold);
   background: var(--bg-plate);
 }
+.theme-toggle {
+  cursor: pointer;
+  color: var(--ink);
+  border-color: rgba(0, 229, 255, 0.38);
+}
+.theme-toggle:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
 
 /* Top Manifesto Quote Banner */
 .manifesto-banner {
   position: relative;
   margin: 0 0 clamp(1.5rem, 3.5vw, 2.25rem);
   padding: 0.95rem 1.35rem;
-  background: linear-gradient(110deg, rgba(22, 28, 43, 0.95) 0%, rgba(16, 20, 31, 0.95) 65%, rgba(255, 212, 59, 0.08) 100%);
+  background: linear-gradient(110deg, rgba(22, 28, 43, 0.84) 0%, rgba(16, 20, 31, 0.86) 65%, rgba(255, 212, 59, 0.08) 100%);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
   display: flex;
@@ -305,9 +316,125 @@ a:hover { color: var(--gold); }
   color: var(--cyan);
 }
 
-/* Hero — Fighter Profile */
+/* Hero — Fighter Profile + Time-of-Day Solar Sky */
 .hero {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(1.75rem, 4vw, 2.75rem) clamp(2rem, 4vw, 3rem);
+}
+.hero > .wrap {
+  position: relative;
+  z-index: 2;
+}
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-sky-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top, transparent) 0%,
+    var(--sky-mid, transparent) 58%,
+    var(--sky-bottom, transparent) 100%
+  );
+  transition: background 600ms ease;
+}
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--stars-opacity, 0);
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 18%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 14% 42%, rgba(200, 225, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 22% 14%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 29% 36%, rgba(255, 240, 200, 0.75), transparent),
+    radial-gradient(2px 2px at 37% 12%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1px 1px at 44% 28%, rgba(190, 220, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 53% 16%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 61% 34%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 72% 15%, rgba(210, 232, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 83% 26%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 91% 19%, rgba(255, 255, 255, 0.85), transparent);
+  transition: opacity 600ms ease;
+}
+.hero-horizon-glow {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -25%;
+  height: 65%;
+  background: radial-gradient(
+    ellipse 65% 70% at var(--sun-x, 50%) 85%,
+    var(--horizon-glow, transparent),
+    transparent 72%
+  );
+}
+.hero-celestial {
+  position: absolute;
+  left: var(--sun-x, 42%);
+  top: var(--sun-y, 24%);
+  width: var(--sun-size, 220px);
+  height: var(--sun-size, 220px);
+  transform: translate(-50%, -50%);
+  opacity: var(--sun-opacity, 1);
+  transition: left 600ms ease, top 600ms ease, width 600ms ease, height 600ms ease, opacity 600ms ease;
+}
+.hero-sun-halo {
+  position: absolute;
+  inset: -75%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sun-halo, transparent) 0%, transparent 68%);
+}
+.hero-sun-rays {
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  opacity: var(--rays-opacity, 0.25);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 245, 190, 0.24) 0deg 8deg,
+    transparent 8deg 24deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 18%, transparent 70%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 18%, transparent 70%);
+  animation: sunRaysSpin 90s linear infinite;
+}
+@keyframes sunRaysSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.hero-sun-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 46% 42%,
+    var(--sun-core, #ffffff) 0%,
+    var(--sun-mid, #fff5b8) 56%,
+    var(--sun-edge, #ffd84d) 100%
+  );
+  box-shadow: 0 0 60px var(--sun-halo, transparent), 0 0 120px var(--sun-halo, transparent);
+}
+.hero-sky[data-phase="night"] .hero-sun-rays {
+  opacity: 0;
+}
+.hero-sky[data-phase="night"] .hero-sun-disc {
+  box-shadow:
+    inset -14px -10px 24px rgba(32, 54, 96, 0.42),
+    0 0 42px var(--sun-halo, rgba(160, 200, 255, 0.32));
+}
+.hero-horizon-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--horizon-line, transparent) 50%, transparent 100%);
 }
 .hero-grid {
   display: grid;
@@ -368,7 +495,8 @@ a:hover { color: var(--gold); }
 /* Chamfered Fighter Data Card */
 .fighter-plate {
   position: relative;
-  background: linear-gradient(155deg, var(--bg-plate) 0%, var(--bg-panel) 100%);
+  background: linear-gradient(155deg, rgba(22, 28, 43, 0.86) 0%, rgba(16, 20, 31, 0.88) 100%);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   padding: 1.35rem 1.4rem;
   clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
@@ -1211,4 +1339,154 @@ a:hover { color: var(--gold); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* =========================================================
+   LIGHT THEME OVERRIDES
+   ========================================================= */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --bg-panel: #ffffff;
+  --bg-plate: #eef2fa;
+  --bg-plate-hi: #e3eaf7;
+  --gold: #b45309;
+  --gold-deep: #92400e;
+  --cyan: #0077a8;
+  --crimson: #d91c3d;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #5a6a85;
+  --border: #cbd5e1;
+}
+:root[data-theme="light"] body.arcade-body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(0, 119, 168, 0.08), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 25%, rgba(217, 28, 61, 0.04), transparent 60%),
+    linear-gradient(180deg, #f4f6fb 0%, #eef2fa 50%, #f4f6fb 100%);
+}
+:root[data-theme="light"] .crt-scanlines {
+  opacity: 0.03;
+}
+:root[data-theme="light"] .site-header {
+  background: rgba(244, 246, 251, 0.88);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="light"] .tag-gold,
+:root[data-theme="light"] .btn-gold,
+:root[data-theme="light"] .filter-btn.is-active {
+  background: linear-gradient(135deg, #ffd43b 0%, #f59f00 100%);
+  color: #090b10;
+  border-color: #d97706;
+}
+:root[data-theme="light"] .btn-gold:hover {
+  background: linear-gradient(135deg, #ffe066 0%, #f59f00 100%);
+  color: #090b10;
+  border-color: #b45309;
+}
+:root[data-theme="light"] .tag-crimson,
+:root[data-theme="light"] .card-badge.badge-crimson {
+  background: rgba(217, 28, 61, 0.1);
+  color: #b91c3a;
+  border-color: rgba(217, 28, 61, 0.35);
+}
+:root[data-theme="light"] .manifesto-banner {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="light"] .manifesto-quote {
+  color: #b45309;
+  text-shadow: none;
+}
+:root[data-theme="light"] .hero-title {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 58%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(15, 23, 42, 0.12));
+}
+:root[data-theme="light"] .fighter-plate {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+}
+:root[data-theme="light"] .skill-item {
+  background: rgba(248, 250, 252, 0.9);
+  border-color: #cbd5e1;
+  border-left-color: #64748b;
+}
+:root[data-theme="light"] .skill-item--primary {
+  border-left-color: #d97706;
+  background: linear-gradient(90deg, rgba(255, 212, 59, 0.18) 0%, rgba(255, 255, 255, 0.92) 65%);
+}
+:root[data-theme="light"] .skill-item--high {
+  border-left-color: var(--cyan);
+}
+:root[data-theme="light"] .skill-item--supporting {
+  border-left-color: #94a3b8;
+}
+:root[data-theme="light"] .skill-item--primary .skill-tools {
+  color: #9a3412;
+}
+:root[data-theme="light"] .vital-box {
+  background: rgba(248, 250, 252, 0.92);
+}
+:root[data-theme="light"] .roster-card {
+  background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+:root[data-theme="light"] .roster-card--featured {
+  border-color: rgba(217, 119, 6, 0.55);
+  background: linear-gradient(160deg, #fffdf7 0%, #fef9eb 100%);
+  box-shadow: 0 10px 26px rgba(180, 83, 9, 0.1);
+}
+:root[data-theme="light"] .roster-card:hover,
+:root[data-theme="light"] .roster-card:focus-within {
+  background: #ffffff;
+  border-color: #d97706;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+:root[data-theme="light"] .stack-chip {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+:root[data-theme="light"] .card-meta {
+  border-top-color: #e2e8f0;
+}
+:root[data-theme="light"] .bonus-card,
+:root[data-theme="light"] .memory-panel,
+:root[data-theme="light"] .ko-plate {
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+:root[data-theme="light"] .article-slots li,
+:root[data-theme="light"] .sport-stat {
+  background: #f8fafc;
+}
+:root[data-theme="light"] .site-footer {
+  background: linear-gradient(180deg, #eef2fa 0%, #e6ecf7 100%);
+}
+:root[data-theme="light"] .earth-stage-wrap {
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+}
+:root[data-theme="light"] .earth-hud {
+  background: rgba(8, 10, 16, 0.94);
+  color: #f1f5f9;
+}
+:root[data-theme="light"] .earth-telemetry {
+  color: #ffd43b;
+}
+:root[data-theme="light"] .earth-credit {
+  color: #8b9bb4;
+}
+:root[data-theme="light"] .earth-credit a {
+  color: #cbd5e1;
+}
+:root[data-theme="light"] .kodak-card {
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.18),
+    0 2px 5px rgba(15, 23, 42, 0.1);
 }
