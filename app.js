@@ -226,6 +226,48 @@
   }
   window.setInterval(updateHeroSky, 60_000);
 
+  // 0c. Mobile Hamburger Menu Controller
+  const navMenuToggle = document.getElementById('nav-menu-toggle');
+  const siteNav = document.getElementById('site-nav');
+  const siteHeader = document.querySelector('.site-header');
+  const desktopNavMedia = window.matchMedia ? window.matchMedia('(min-width: 701px)') : null;
+
+  function setMenuOpen(open) {
+    if (!navMenuToggle || !siteNav) return;
+    siteNav.classList.toggle('is-open', open);
+    navMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+
+  if (navMenuToggle && siteNav) {
+    navMenuToggle.addEventListener('click', () => {
+      const isOpen = navMenuToggle.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!isOpen);
+    });
+
+    siteNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navMenuToggle.getAttribute('aria-expanded') !== 'true') return;
+      if (siteHeader && !siteHeader.contains(e.target)) setMenuOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        navMenuToggle.focus();
+      }
+    });
+
+    if (desktopNavMedia && typeof desktopNavMedia.addEventListener === 'function') {
+      desktopNavMedia.addEventListener('change', (e) => {
+        if (e.matches) setMenuOpen(false);
+      });
+    }
+  }
+
   // 1. Project Roster Category Filters (synchronous, zero external deps)
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
   const rosterCards = Array.from(document.querySelectorAll('.roster-card'));
