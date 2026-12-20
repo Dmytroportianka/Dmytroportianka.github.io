@@ -1,0 +1,20 @@
+# Dmytro Portianka
+
+Senior Full-Stack Engineer in Concord, MA.
+Focus: agent systems, developer infrastructure, product engineering.
+Stack: TypeScript, Go, Node.js, React, PostgreSQL, Kubernetes, AWS, GCP.
+Python: tooling and scripts, no production Python claim.
+Not frontend-only. No backend developer title claim.
+
+Contact: portianka.d@gmail.com
+Calendly: https://calendly.com/portyanka-d/15min
+GitHub: https://github.com/Dmytroportianka
+LinkedIn: https://www.linkedin.com/in/dmytro-portianka-46221299/
+
+Projects:
+local-ai-toolkit, small local model plus decision layer, loopback only, 120s idle offload, tests and CI.
+Dev in Prompt, dev environment for non-developers with developer in prompt, engineering gates and human help.
+Lunatic, trading signals research tooling.
+Enjoy the Silence, NixOS and agent tooling.
+Parnassus, Electron diff sync.
+Kitty, vet bill case tool.

@@ -485,6 +485,16 @@ a:hover { color: var(--gold); }
   color: var(--ink-soft);
   max-width: 38rem;
 }
+.hero-copy .hero-descriptor {
+  color: var(--ink);
+  font-weight: 700;
+}
+.hero-copy .availability {
+  background: rgba(8, 9, 13, 0.78);
+  border: 1px solid var(--border);
+  color: #f4f6fb;
+  padding: 0.85rem 1rem;
+}
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1314,6 +1324,28 @@ a:hover { color: var(--gold); }
 }
 
 @media (max-width: 700px) {
+  .header-inner {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+  .hud-status {
+    display: none;
+  }
+  .site-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 58vw;
+    padding-bottom: 0.15rem;
+  }
+  .nav-pill {
+    flex: 0 0 auto;
+    padding: 0.28rem 0.55rem;
+  }
+  .manifesto-banner {
+    margin-bottom: 1rem;
+    padding: 0.7rem 0.9rem;
+  }
   .earth-stage {
     height: 320px;
   }
