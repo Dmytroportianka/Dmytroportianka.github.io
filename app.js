@@ -112,7 +112,7 @@
       const sunset = 18.5;
       const span = sunset - sunrise;
       const p = clamp((h - sunrise) / span, 0, 1);
-      const sunX = 26 + 30 * p;
+      const sunX = 30 + 26 * p;
 
       let elev = 0;
       let sunY = 100;
@@ -131,7 +131,7 @@
         opacity = 1 - 0.55 * f;
       }
 
-      const sunSize = Math.round(320 - 130 * elev);
+      const sunSize = Math.round(310 - 135 * elev);
       const t = Math.pow(elev, 0.7);
       const isEvening = h >= 12.25;
 
